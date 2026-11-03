@@ -1,78 +1,74 @@
 @if (user$ | async; as user) {
-  <div class="container mx-auto my-3 my-md-5">
+<div class="container mx-auto my-3 my-md-5">
     <div class="row">
-      <div class="col-12 col-md text-center text-md-start">
-        <h1 i18n>Nutzer&shy;einstellungen</h1>
-      </div>
-      @if (studyPlans$ | async; as studyPlans) {
-        <div class="col-12 col-md text-center text-md-end mt-0">
-          <button class="btn btn-danger me-2 mb-2 mb-lg-0" (click)="openDeleteDialog(user)"
-            (keyup.enter)="openDeleteDialog(user)" i18n>
-            <i class="bi bi-trash me-1"></i> Account löschen
-          </button>
-          <button class="btn btn-secondary me-2 mb-2 mb-lg-0" [matMenuTriggerFor]="menu">
-            <i class="bi bi-gear-fill me-1"></i>
-            <span class="d-md-inline d-none" i18n>Import/Export</span>
-          </button>
-          <mat-menu #menu="matMenu">
-            <button mat-menu-item (click)="importUserData(user)">
-              <i class="bi bi-upload me-1"></i>
-              <span i18n>Nutzerdaten wiederherstellen</span>
-            </button>
-            <button mat-menu-item (click)="downloadUserdata(user, studyPlans, 'pdf')" [disabled]="disableDownload">
-              <i class="bi bi-filetype-json me-1"></i>
-              <span i18n>Als PDF herunterladen</span>
-              @if (disableDownload) {
-                <span class="spinner-border spinner-border-sm ms-1" role="status">
-                  <span class="visually-hidden" i18n>Nutzerdaten werden heruntergeladen</span>
-                </span>
-              }
-            </button>
-            <button mat-menu-item (click)="downloadUserdata(user, studyPlans, 'json')" [disabled]="disableDownload">
-              <i class="bi bi-filetype-pdf me-1"></i>
-              <span i18n>Als JSON herunterladen</span>
-              @if (disableDownload) {
-                <span class="spinner-border spinner-border-sm ms-1" role="status">
-                  <span class="visually-hidden" i18n>Nutzerdaten werden heruntergeladen</span>
-                </span>
-              }
-            </button>
-          </mat-menu>
+        <div class="col-12 col-md text-center text-md-start">
+            <h1 i18n>Nutzer&shy;einstellungen</h1>
         </div>
-      }
+        @if (studyPlans$ | async; as studyPlans) {
+        <div class="col-12 col-md text-center text-md-end mt-0">
+            <button class="btn btn-danger me-2 mb-2 mb-lg-0" (click)="openDeleteDialog(user)"
+                (keyup.enter)="openDeleteDialog(user)" i18n>
+                <i class="bi bi-trash me-1"></i> Account löschen
+            </button>
+            <button class="btn btn-secondary me-2 mb-2 mb-lg-0" [matMenuTriggerFor]="menu">
+                <i class="bi bi-gear-fill me-1"></i>
+                <span class="d-md-inline d-none" i18n>Import/Export</span>
+            </button>
+            <mat-menu #menu="matMenu">
+                <button mat-menu-item (click)="importUserData(user)">
+                    <i class="bi bi-upload me-1"></i>
+                    <span i18n>Nutzerdaten wiederherstellen</span>
+                </button>
+                <button mat-menu-item (click)="downloadUserdata(user, studyPlans, 'pdf')" [disabled]="disableDownload">
+                    <i class="bi bi-filetype-json me-1"></i>
+                    <span i18n>Als PDF herunterladen</span>
+                    @if (disableDownload) {
+                    <span class="spinner-border spinner-border-sm ms-1" role="status">
+                        <span class="visually-hidden" i18n>Nutzerdaten werden heruntergeladen</span>
+                    </span>
+                    }
+                </button>
+                <button mat-menu-item (click)="downloadUserdata(user, studyPlans, 'json')" [disabled]="disableDownload">
+                    <i class="bi bi-filetype-pdf me-1"></i>
+                    <span i18n>Als JSON herunterladen</span>
+                    @if (disableDownload) {
+                    <span class="spinner-border spinner-border-sm ms-1" role="status">
+                        <span class="visually-hidden" i18n>Nutzerdaten werden heruntergeladen</span>
+                    </span>
+                    }
+                </button>
+            </mat-menu>
+        </div>
+        }
     </div>
     <div class="row mb-4 mt-4 mt-lg-0">
-      <p i18n>Hier kannst du deine Nutzerdaten verwalten und deine Angaben konkretisieren, indem du
-        beispielsweise Interessen angibst.
-      Diese Daten helfen uns passende Module für dich herauszufinden und dir vorzuschlagen.</p>
+        <p i18n>Hier kannst du deine Nutzerdaten verwalten und deine Angaben konkretisieren, indem du
+            beispielsweise Interessen angibst.
+            Diese Daten helfen uns passende Module für dich herauszufinden und dir vorzuschlagen.</p>
     </div>
     <hr class="text-gray">
     <div class="row">
-      <nav class="col-12 col-md-3 d-flex flex-md-column flex-row mb-3 mb-md-0">
-        <div class="m-2 m-sm-0 link" role="button" tabindex="0" aria-haspopup="false"
-          aria-label="Nutzerdaten bearbeiten" i18n-aria-label (click)="navigate('daten')">
-          <h4 id="user-data" class="mb-0" [class.selected]="activeRoute == 'daten'"><span><i
-          class="bi bi-person-circle text-gray"></i></span> <span class="label" i18n> Nutzerdaten bearbeiten </span>
-        </h4>
-      </div>
-      <hr />
-      <div class="m-2 m-sm-0 link" role="button" tabindex="0" aria-haspopup="false"
-        aria-label="Integrationen verwalten" i18n-aria-label (click)="navigate('integrationen-verwalten')">
-        <h4 id="upload-fn-study-path" class="mb-0" [class.selected]="activeRoute == 'integrationen-verwalten'"><span><i
-        class="bi bi-database-up"></i></span> <span class="label" i18n> Datenintegrationen verwalten </span>
-      </h4>
+        <nav class="col-12 col-md-3 d-flex flex-md-column flex-row mb-3 mb-md-0">
+            <div class="m-2 m-sm-0 link" role="button" tabindex="0" aria-haspopup="false"
+                aria-label="Nutzerdaten bearbeiten" i18n-aria-label (click)="navigate('daten')">
+                <h4 id="user-data" class="mb-0" [class.selected]="activeRoute == 'daten'"><span><i
+                            class="bi bi-person-circle text-gray"></i></span> <span class="label" i18n> Nutzerdaten
+                        bearbeiten </span>
+                </h4>
+            </div>
+            <hr />
+            <div class="m-2 m-sm-0 link" role="button" tabindex="0" aria-haspopup="false"
+                aria-label="Einwilligung und Datenschutz" i18n-aria-label
+                (click)="navigate('datenschutz-einwilligung')">
+                <h4 id="user-consents" class="mb-0" [class.selected]="activeRoute == 'datenschutz-einwilligung'">
+                    <span><i class="bi bi-shield-check"></i></span> <span class="label" i18n> Einwilligungen &
+                        Datenschutz </span>
+                </h4>
+            </div>
+        </nav>
+        <div class="col-12 col-md-9">
+            <router-outlet></router-outlet>
+        </div>
     </div>
-    <hr />
-    <div class="m-2 m-sm-0 link" role="button" tabindex="0" aria-haspopup="false"
-      aria-label="Einwilligung und Datenschutz" i18n-aria-label (click)="navigate('datenschutz-einwilligung')">
-      <h4 id="user-consents" class="mb-0" [class.selected]="activeRoute == 'datenschutz-einwilligung'">
-        <span><i class="bi bi-shield-check"></i></span> <span class="label" i18n> Einwilligungen & Datenschutz </span>
-      </h4>
-    </div>
-  </nav>
-  <div class="col-12 col-md-9">
-    <router-outlet></router-outlet>
-  </div>
-</div>
 </div>
 }

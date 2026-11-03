@@ -29,6 +29,22 @@ export class ModuleOverviewEffects {
     ),
   );
 
+  loadModulesForStudyProgramme$ = createEffect(() =>
+    this.actions$.pipe(
+      ofType(ModuleHandbookActions.loadModuleHandbookByStudyProgramme),
+      switchMap(({ studyProgrammeIri }) =>
+        this.rest.getModulehandbookForStudyProgramme(studyProgrammeIri).pipe(
+          map((mhb) =>
+            ModuleHandbookActions.loadModuleHandbookSuccess({ mhb }),
+          ),
+          catchError((error) =>
+            of(ModuleHandbookActions.loadModuleHandbookFailure({ error })),
+          ),
+        ),
+      ),
+    ),
+  );
+
   loadUnknownModule$ = createEffect(() =>
     this.actions$.pipe(
       ofType(UnknownModulesActions.loadUnknownModule),

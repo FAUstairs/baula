@@ -45,12 +45,7 @@ export class ModuleCardComponent implements OnInit {
       const moduleAbbr = this.module.acronym.trim();
       this.analytics.trackEvent('ModuleClick', { module: moduleAbbr });
 
-      this.modService.selectModuleFromAcronymString(
-        module.acronym,
-        undefined,
-        true,
-        module.mgId,
-      );
+      this.modService.openDetailsDialog(module, undefined, true, true);
     }
   }
 

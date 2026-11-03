@@ -117,12 +117,20 @@ export class UserProfileComponent implements OnInit {
         // Currently first program is selected
         const sp = updatedUser.sps ? updatedUser.sps[0] : undefined;
         if (sp) {
-          this.store.dispatch(
-            ModuleHandbookActions.loadModuleHandbook({
-              id: sp.mhbId,
-              version: sp.mhbVersion,
-            }),
-          );
+          if (sp.mhbId) {
+            this.store.dispatch(
+              ModuleHandbookActions.loadModuleHandbook({
+                id: sp.mhbId,
+                version: sp.mhbVersion,
+              }),
+            );
+          } else if (sp.spId.startsWith('http')) {
+            this.store.dispatch(
+              ModuleHandbookActions.loadModuleHandbookByStudyProgramme({
+                studyProgrammeIri: sp.spId,
+              }),
+            );
+          }
         }
 
         this.store.dispatch(UserActions.updateUser({ user: updatedUser }));

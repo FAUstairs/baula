@@ -1,7 +1,12 @@
 import express, { Router } from 'express';
 import {
     getStudyProgramme,
-    getStudyProgrammes
+    getStudyProgrammes,
+    getStudyModes,
+    getEnrollmentTypes,
+    getSubjectTypes,
+    getTeachingSubjects,
+    getCertificateTitles,
 } from './study-programmes.controller';
 
 const router: Router = express.Router();
@@ -73,6 +78,11 @@ router.get('/', getStudyProgrammes);
  *             schema:
  *               $ref: '#/components/schemas/NotFoundError'
  */
+router.get('/study-modes', getStudyModes);
+router.get('/enrollment-types', getEnrollmentTypes);
+router.get('/subject-types', getSubjectTypes);
+router.get('/teaching-subjects', getTeachingSubjects);
+router.get('/certificate-titles', getCertificateTitles);
 router.get('/:id/:version', getStudyProgramme);
 
 export { router as studyProgrammes };

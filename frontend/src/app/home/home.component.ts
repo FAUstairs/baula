@@ -117,13 +117,23 @@ export class HomeComponent implements OnInit {
 
     // load modulhandbook
     if (user.sps) {
-      this.store.dispatch(
-        ModuleHandbookActions.loadModuleHandbook({
-          id: user.sps.filter((sp) => sp.status == 'Immatrikuliert')[0].mhbId,
-          version: user.sps.filter((sp) => sp.status == 'Immatrikuliert')[0]
-            .mhbVersion,
-        }),
+      const enrolledStudyProgramme = user.sps.find(
+        (sp) => sp.status == 'Immatrikuliert',
       );
+      if (enrolledStudyProgramme?.mhbId) {
+        this.store.dispatch(
+          ModuleHandbookActions.loadModuleHandbook({
+            id: enrolledStudyProgramme.mhbId,
+            version: enrolledStudyProgramme.mhbVersion,
+          }),
+        );
+      } else if (enrolledStudyProgramme?.spId.startsWith('http')) {
+        this.store.dispatch(
+          ModuleHandbookActions.loadModuleHandbookByStudyProgramme({
+            studyProgrammeIri: enrolledStudyProgramme.spId,
+          }),
+        );
+      }
     }
 
     // update user settings like dashboardsetting and hints

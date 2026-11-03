@@ -497,6 +497,10 @@ const UserSchema = new Schema<IUser, UserModelType, {}, UserQueryHelpers>(
       type: Boolean,
       required: true,
     },
+    qualificationslevel: {
+      type: String,
+      enum: ["Bachelor", "Master", "Promotion"],
+    },
     dashboardSettings: [
       {
         key: String,

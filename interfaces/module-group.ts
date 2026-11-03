@@ -13,6 +13,7 @@ export class ModuleGroup {
   modules?: Module[];
   parent?: { mgId: string, root: boolean };
   order: Number;
+  isModuleAccount?: boolean;
 
   constructor(
     mgId: string,

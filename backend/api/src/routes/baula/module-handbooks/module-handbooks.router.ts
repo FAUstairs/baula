@@ -1,6 +1,9 @@
 import express, { Router } from "express";
 import {
     getMhbByIdAndVersion,
+    getMhbByStudyProgramme,
+    getModuleAccountsByModule,
+    getCoordinatorByModule,
     getModByAcronymAndVersion,
     getModuleGroupIdsForAcronym,
     getModules,
@@ -115,6 +118,10 @@ router.get('/modules/:acronym/:version', getModByAcronymAndVersion);
  *               $ref: '#/components/schemas/NotFoundError'
  */
 router.get('/modules', getModules);
+
+router.get('/by-study-programme', getMhbByStudyProgramme);
+router.get('/module-accounts', getModuleAccountsByModule);
+router.get('/coordinator', getCoordinatorByModule);
 
 // the module handbook wildcards are registered last, otherwise '/:id' would swallow every
 // literal route below it - '/modules' would be read as the module handbook with id 'modules'

@@ -5,7 +5,6 @@ import { User } from '../../../../../../interfaces/user';
 import { getUser } from 'src/app/selectors/user.selectors';
 import { UserActions } from 'src/app/actions/user.actions';
 import { SearchActions } from 'src/app/actions/search-settings.actions';
-import { FlexnowService } from 'src/app/shared/services/flex-now.service';
 
 @Component({
   selector: 'app-user-data',
@@ -16,7 +15,6 @@ import { FlexnowService } from 'src/app/shared/services/flex-now.service';
 })
 export class UserDataComponent implements OnInit {
   private store = inject(Store);
-  private flexnowService = inject(FlexnowService);
 
   user$: Observable<User>;
 
@@ -32,11 +30,4 @@ export class UserDataComponent implements OnInit {
     this.store.dispatch(UserActions.updateUser({ user }));
   }
 
-  importFlexNowMetadata() {
-    this.flexnowService.triggerFlexNowDataLoading('update-metadata');
-  }
-
-  checkFlexNowAvailability(user: User): boolean {
-    return this.flexnowService.flexNowImportEnabled(user)
-  }
 }

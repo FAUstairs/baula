@@ -1,0 +1,203 @@
+erDiagram
+    Department ||--o{ StudyProgramme : "faculty"
+    StudyProgramme ||--o{ Sp2Mhb : "has"
+    Mhb ||--o{ Sp2Mhb : "contains"
+    Mhb ||--o{ Mhb2Mg : "groups"
+    ModuleGroup ||--o{ Mhb2Mg : "belongs to"
+    ModuleGroup ||--o{ Mg2Mg : "parent"
+    ModuleGroup ||--o{ Mg2Mg : "child"
+    ModuleGroup ||--o{ Mod2Mg : "contains"
+    Module ||--o{ Mod2Mg : "belongs to"
+    Module ||--o{ ModuleExam : "has"
+    Module ||--o{ ModuleDep : "follower"
+    Module ||--o{ ModuleDep : "following"
+    Module ||--o{ Mod2ModCourse : "offers"
+    ModuleCourse ||--o{ Mod2ModCourse : "contains"
+    ModuleCourse ||--o{ Course2ModuleCourse : "uses"
+    Course ||--o{ Course2ModuleCourse : "has"
+    Person ||--o{ Module : "responsible"
+    Person ||--o{ Person2ModCourse : "teaches"
+    ModuleCourse ||--o{ Person2ModCourse : "has lecturers"
+    Course ||--o{ Person2Course : "has lecturers"
+    Person ||--o{ Person2Course : "teaches"
+    Course ||--o{ Term : "scheduled"
+    Room ||--o{ Term : "takes place in"
+    DateType ||--o{ AcademicDate : "classifies"
+    Standard ||--o{ Competence : "defines"
+    Competence ||--o{ Competence : "parent"
+    Competence ||--o{ CompetenceCourse : "covers"
+    Course ||--o{ CompetenceCourse : "requires"
+    BilAppCourse ||--o{ BilAppCompetenceCourse : "has competencies"
+    BilAppCourse ||--o{ BilAppCourse2Module : "maps"
+
+    Department {
+        string short_name PK
+        string name
+    }
+    StudyProgramme {
+        string sp_id PK
+        int po_version PK
+        string name
+        string desc
+        string faculty FK
+        string date
+    }
+    Sp2Mhb {
+        string sp_id PK,FK
+        int po_version PK,FK
+        string mhb_id PK,FK
+        int version PK,FK
+    }
+    Mhb {
+        string mhb_id PK
+        int version PK
+        string name
+        string desc
+        string semester
+    }
+    Mhb2Mg {
+        string mg_id PK,FK
+        int version_mg PK,FK
+        string mhb_id PK,FK
+        int version_mhb PK,FK
+    }
+    ModuleGroup {
+        string mg_id PK
+        int version PK
+        string name
+        string full_name
+        string desc
+        float ects_min
+        float ects_max
+        float order
+    }
+    Mg2Mg {
+        string parent_id PK,FK
+        int parent_version PK,FK
+        string child_id PK,FK
+        int child_version PK,FK
+    }
+    Mod2Mg {
+        string mg_id PK,FK
+        int mg_version PK,FK
+        string m_id PK,FK
+        int m_version PK,FK
+    }
+    Module {
+        string m_id PK
+        int version PK
+        string acronym
+        string name
+        string content
+        float ects
+        string term
+        string resp_person_id FK
+    }
+    ModuleDep {
+        string follower_id PK,FK
+        int follower_version PK,FK
+        string following_id PK,FK
+        int following_version PK,FK
+    }
+    ModuleExam {
+        int me_id PK
+        string m_id FK
+        int version FK
+        string short_name
+        string name
+    }
+    Mod2ModCourse {
+        string m_id PK,FK
+        int m_version PK,FK
+        string mc_id PK,FK
+    }
+    ModuleCourse {
+        string mc_id PK
+        string name
+        string identifier
+        string type
+        string language
+        string term
+        float ects
+    }
+    Person {
+        string p_id PK
+        string title
+        string firstname
+        string lastname
+        string email
+    }
+    Person2ModCourse {
+        string p_id PK,FK
+        string mc_id PK,FK
+    }
+    Course2ModuleCourse {
+        int c_id PK,FK
+        string semester PK,FK
+        string mc_id PK,FK
+    }
+    Course {
+        int id PK
+        string semester PK
+        string name
+        string short_name
+    }
+    Person2Course {
+        string p_id PK,FK
+        int c_id PK,FK
+        string semester PK,FK
+    }
+    Term {
+        int id PK
+        int course_id FK
+        string semester FK
+        int room_id FK
+        string day
+        string start
+        string end
+    }
+    Room {
+        int id PK
+        string name
+        string building
+    }
+    DateType {
+        int type_id PK
+        string name
+    }
+    AcademicDate {
+        int id PK
+        int type_id FK
+        string semester
+        date startdate
+        date enddate
+    }
+    Standard {
+        string st_id PK
+        string name
+    }
+    Competence {
+        string comp_id PK
+        string parent_id FK
+        string st_id FK
+        string name
+    }
+    CompetenceCourse {
+        string comp_id PK,FK
+        int c_id PK,FK
+        string semester PK,FK
+    }
+    BilAppCourse {
+        int course_id PK
+        string name
+    }
+    BilAppCompetenceCourse {
+        string competence_id PK
+        int course_id PK,FK
+        int competenceCourse_Fulfillment
+    }
+    BilAppCourse2Module {
+        int course_id PK,FK
+        string m_id
+        int m_version
+    }

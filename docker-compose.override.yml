@@ -1,11 +1,11 @@
 services:
   mongodb:
     ports:
-      - 27017:27017
+      - 27018:27017
   
   mariadb:
     ports: 
-      - 3306:3306
+      - 3307:3306
 
   redis:
     ports:
@@ -13,7 +13,7 @@ services:
 
   python:
     ports: 
-      - 8000:8000
+      - 8001:8000
 
   userDocs:
     image: retypeapp/retype:latest

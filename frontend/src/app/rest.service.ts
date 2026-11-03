@@ -473,6 +473,42 @@ export class RestService {
     );
   }
 
+  getModulehandbookForStudyProgramme(
+    studyProgrammeIri: string,
+  ): Observable<ModuleHandbook> {
+    return this.http.get<ModuleHandbook>(
+      `${this.urlBase}module-handbooks/by-study-programme`,
+      {
+        ...httpOptions,
+        params: { iri: studyProgrammeIri },
+      },
+    );
+  }
+
+  getModuleAccountsForModule(
+    moduleIri: string,
+  ): Observable<{ iri: string; name: string }[]> {
+    return this.http.get<{ iri: string; name: string }[]>(
+      `${this.urlBase}module-handbooks/module-accounts`,
+      {
+        ...httpOptions,
+        params: { iri: moduleIri },
+      },
+    );
+  }
+
+  getCoordinatorForModule(
+    moduleIri: string,
+  ): Observable<{ pId: string; firstname: string; lastname: string } | null> {
+    return this.http.get<{ pId: string; firstname: string; lastname: string } | null>(
+      `${this.urlBase}module-handbooks/coordinator`,
+      {
+        ...httpOptions,
+        params: { iri: moduleIri },
+      },
+    );
+  }
+
   getUpToDateModulehandbook(id: string): Observable<ModuleHandbook> {
     return this.http.get<ModuleHandbook>(
       `${this.urlBase}module-handbooks/${id}`,
@@ -910,6 +946,44 @@ export class RestService {
         body: { tag },
         ...httpOptions
       }
+    );
+  }
+
+  /* -----------------------
+   * Queries regarding study modes
+  ---------------------------*/
+  getStudyModes(): Observable<string[]> {
+    return this.http.get<string[]>(
+      `${this.urlBase}study-programmes/study-modes`,
+      httpOptions,
+    );
+  }
+
+  getEnrollmentTypes(): Observable<string[]> {
+    return this.http.get<string[]>(
+      `${this.urlBase}study-programmes/enrollment-types`,
+      httpOptions,
+    );
+  }
+
+  getSubjectTypes(): Observable<string[]> {
+    return this.http.get<string[]>(
+      `${this.urlBase}study-programmes/subject-types`,
+      httpOptions,
+    );
+  }
+
+  getTeachingSubjects(): Observable<string[]> {
+    return this.http.get<string[]>(
+      `${this.urlBase}study-programmes/teaching-subjects`,
+      httpOptions,
+    );
+  }
+
+  getCertificateTitles(): Observable<string[]> {
+    return this.http.get<string[]>(
+      `${this.urlBase}study-programmes/certificate-titles`,
+      httpOptions,
     );
   }
 }

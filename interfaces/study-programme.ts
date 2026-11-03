@@ -7,6 +7,11 @@ export interface StudyProgramme {
     faculty: string;
     name: string;
     date: string;
+    studyMode?: string[];
+    enrollmentType?: string[];
+    subjectType?: string[];
+    teachingSubject?: string[];
+    certificateTitle?: string[];
     mhbs?: ModuleHandbook[];
 }
 

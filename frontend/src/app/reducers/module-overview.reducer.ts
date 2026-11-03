@@ -72,11 +72,6 @@ export const reducer = createReducer(
     let modules = iterateOverMgsAndReturnModules(props.mhb.mgs);
     modules = modules.sort((a, b) => (a.acronym < b.acronym) ? -1 : (a.acronym > b.acronym) ? 1 : 0)
 
-    // change displayal for mgs with only one top level mg
-    if (props.mhb.mgs.length === 1 && props.mhb.mgs[0].children) {
-      props.mhb.mgs = props.mhb.mgs[0].children;
-    }
-
     return {
       ...state,
       moduleHandbook: props.mhb,

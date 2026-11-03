@@ -16,6 +16,7 @@ export interface MetaUser {
   maxEcts?: number;
   sps?: MStudyProgramme[];
   fulltime: boolean;
+  qualificationslevel?: 'Bachelor' | 'Master' | 'Promotion';
   dashboardSettings: ChartVisibility[];
   timetableSettings: TimetableSettings[];
   studyPlanSettings: StudyPlanSettings | undefined;

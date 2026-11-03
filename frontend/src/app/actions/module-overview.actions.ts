@@ -24,6 +24,7 @@ export const ModuleHandbookActions = createActionGroup({
     source: 'Module Handbook',
     events: {
         'Load Module Handbook': props<{ id: string, version: number }>(),
+        'Load Module Handbook By Study Programme': props<{ studyProgrammeIri: string }>(),
         'Load Module Handbook Success': props<{ mhb: ModuleHandbook }>(),
         'Load Module Handbook Failure': props<{ error: HttpErrorResponse }>(),
         'Unload Module Handbook': emptyProps()

@@ -2,21 +2,22 @@
   <div class="card-text module-information-content">
     <!-- box with module meta info -->
     <div class="meta-box">
-      @if (selectedModule.respPerson) {
+      <!-- @if (selectedModule.respPerson) { -->
         <div class="row module-information-prof-row">
           <span class="fw-bold col-12 col-md-3" i18n
             ><i class="bi bi-person"></i> Modulverantwortl.</span
           >
           <span class="col-12 col-md-3"
-            >{{ selectedModule.respPerson.firstname }}
-            {{ selectedModule.respPerson.lastname }}
+            >{{ selectedModule.respPerson?.title }}
+            {{ selectedModule.respPerson?.firstname }}
+            {{ selectedModule.respPerson?.lastname }}
           </span>
           <span class="fw-bold col-12 col-md-3" i18n
             ><i class="bi bi-house"></i> Lehrstuhl</span
           >
           <span class="col-12 col-md-3">{{ selectedModule.chair }}</span>
         </div>
-      }
+      <!-- } -->
       <div class="row my-2">
         <span class="fw-bold col-12 col-md-3" i18n
           ><i class="bi bi-arrow-clockwise"></i> Angebotshäufigkeit</span
@@ -30,20 +31,20 @@
         >
       </div>
       <div class="row my-2">
-        @if (selectedModule.recTerm) {
+        <!-- @if (selectedModule.recTerm) { -->
           <span class="fw-bold col-12 col-md-3" i18n
             ><i class="bi bi-calendar"></i> Empfohlenes Semester</span
           >
-        }
-        @if (selectedModule.recTerm) {
+        <!-- } -->
+        <!-- @if (selectedModule.recTerm) { -->
           <span class="col-12 col-md-3">
-            @if (selectedModule.recTerm !== "0") {
+            <!-- @if (selectedModule.recTerm !== "0") { -->
               <span>{{ selectedModule.recTerm }}</span>
-            } @else {
+            <!-- } @else {
               Keine Angabe
-            }
+            } -->
           </span>
-        }
+        <!-- } -->
         <span class="fw-bold col-12 col-md-3">
           @if (selectedModule.type !== "") {
             <span i18n><i class="bi bi-exclamation-circle"></i> Modulart</span>
@@ -62,46 +63,39 @@
         }
       </div>
       <div class="row my-2">
-        @if (getFullModuleGroup(selectedModule.mgId) | async; as mg) {
-          <span class="fw-bold col-12 col-md-3" i18n
-            ><i class="bi bi-grid"></i> Modulgruppe</span
-          >
-          @if (mg) {
-            <span class="col-12 col-md-3">{{ mg }}</span>
+        @if (moduleAccounts$ | async; as moduleAccounts) {
+          @if (moduleAccounts.length > 0) {
+            <span class="fw-bold col-12 col-md-3" i18n
+              ><i class="bi bi-grid"></i> ModuleAccounts</span
+            >
+            <span class="col-12 col-md-9">
+              @for (moduleAccount of moduleAccounts; track moduleAccount.iri) {
+                <span class="chip me-2">{{ moduleAccount.name }}</span>
+              }
+            </span>
+          }
+        }
+        @if (moduleAccounts$ | async; as accounts) {
+          @if (accounts.length === 0) {
+          @if (getFullModuleGroup(selectedModule.mgId) | async; as mg) {
+            <span class="fw-bold col-12 col-md-3" i18n
+              ><i class="bi bi-grid"></i> Modulgruppe</span>
+            @if (mg) {
+              <span class="col-12 col-md-3">{{ mg }}</span>
+            }
+            }
           }
         }
       </div>
     </div>
     <div class="row module-information-description-row">
       <div class="col-12 col-md-3 fw-bold" i18n>Inhalte</div>
-      <div
-        class="col-12 col-md-9"
-        [ngClass]="selectedModule.content.length > 500 ? 'truncate' : ''"
-      >
-        <span
+      <div class="col-12 col-md-9">
+        <div
           id="{{ selectedModule.mId }}-content"
           class="module-information-description"
-          [ngClass]="selectedModule.content.length > 500 ? 'truncate-text' : ''"
-          [innerHtml]="selectedModule.content"
-        ></span>
-        @if (selectedModule.content.length > 500) {
-          <span role="button" class="px-2">
-            @if (!expandedModuleContent) {
-              <i
-                class="bi bi-chevron-down show-more-icon"
-                (click)="toggleContent(selectedModule, 'expand')"
-                (keyup.enter)="toggleContent(selectedModule, 'expand')"
-              ></i>
-            }
-            @if (expandedModuleContent) {
-              <i
-                class="bi bi-chevron-up"
-                (click)="toggleContent(selectedModule, 'collapse')"
-                (keyup.enter)="toggleContent(selectedModule, 'collapse')"
-              ></i>
-            }
-          </span>
-        }
+          [innerHtml]="selectedModule.content | markdown"
+        ></div>
       </div>
     </div>
     <div class="row">

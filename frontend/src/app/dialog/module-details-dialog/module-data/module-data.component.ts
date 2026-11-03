@@ -37,9 +37,11 @@ import { SemesterPlan } from '../../../../../../interfaces/semester-plan';
 import { ExtendedModuleGroup } from '../../../../../../interfaces/module-group';
 import { MatDialogRef } from '@angular/material/dialog';
 import { Module } from '../../../../../../interfaces/module';
+import { Person } from '../../../../../../interfaces/person';
 import { Exam } from '../../../../../../interfaces/exam';
 import { DialogComponent } from '../../dialog.component';
 import { StudyPlanService } from 'src/app/shared/services/study-plan.service';
+import { RestService } from 'src/app/rest.service';
 
 @Component({
   selector: 'app-module-data',
@@ -56,6 +58,7 @@ export class ModuleDataComponent implements OnInit, OnDestroy {
   private router = inject(Router);
   private studyPlanService = inject(StudyPlanService);
   private fb = inject(FormBuilder);
+  private rest = inject(RestService);
 
   @Input() allowPlanning: boolean | undefined;
   @Input() selectedModule: Module;
@@ -65,7 +68,6 @@ export class ModuleDataComponent implements OnInit, OnDestroy {
 
   expandedClasses: boolean = false;
   expandedExams: boolean = false;
-  expandedModuleContent: boolean = false;
   expandedExamDescription: boolean = false;
   expandedModuleGoals: boolean = false;
   userStudiesLA: boolean = false;
@@ -91,6 +93,32 @@ export class ModuleDataComponent implements OnInit, OnDestroy {
   activeSemesterId: string;
   plannedSemesters$: Observable<string[] | null>;
   activeRoute: string;
+  moduleAccounts$: Observable<{ iri: string; name: string }[]> = of([]);
+
+  getCoordinatorNamePart(
+    person: Person | null | undefined,
+    part: 'first' | 'last',
+  ): string {
+    if (!person) {
+      return '';
+    }
+
+    const compatiblePerson = person as Person & {
+      firstName?: string;
+      lastName?: string;
+      hasFirstName?: string;
+      hasLastName?: string;
+    };
+    return part === 'first'
+      ? person.firstname ||
+          compatiblePerson.firstName ||
+          compatiblePerson.hasFirstName ||
+          ''
+      : person.lastname ||
+          compatiblePerson.lastName ||
+          compatiblePerson.hasLastName ||
+          '';
+  }
 
   private destroy$ = new Subject<void>();
 
@@ -129,6 +157,11 @@ export class ModuleDataComponent implements OnInit, OnDestroy {
     this.studyPlans$ = this.store.select(getFilteredStudyPlans);
     this.moduleClasses$ = this.store.select(getModuleClasses);
     this.moduleGroups$ = this.store.select(getStructuredModuleGroups);
+    if (this.selectedModule.mId.startsWith('http')) {
+      this.moduleAccounts$ = this.rest.getModuleAccountsForModule(
+        this.selectedModule.mId,
+      );
+    }
 
     // find active study plan
     this.activeStudyPlan$ = this.store.select(getActiveStudyPlan);
@@ -356,20 +389,6 @@ export class ModuleDataComponent implements OnInit, OnDestroy {
 
   unsetSelectedModule() {
     this.modService.unsetSelectedModule();
-  }
-
-  toggleContent(module: Module, mode: string) {
-    const element = document.getElementById(`${module.mId}-content`);
-    if (element !== null) {
-      if (mode === 'expand') {
-        element.classList.remove('truncate-text');
-        this.expandedModuleContent = true;
-      }
-      if (mode === 'collapse') {
-        element.classList.add('truncate-text');
-        this.expandedModuleContent = false;
-      }
-    }
   }
 
   addModuleToPlan(selectedModule: Module): void {

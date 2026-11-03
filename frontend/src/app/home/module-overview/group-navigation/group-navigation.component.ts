@@ -440,6 +440,10 @@ export class GroupNavigationComponent
 
   // helper function to set value of modulgroup filter
   private setFilterValueForModulegroup(group: ModuleGroup): string {
+    if (group.isModuleAccount) {
+      return group.mgId;
+    }
+
     if (group.children) {
       // if group has children set initial array containing mgId and then iteratively push ids of children
       let ids = [group.mgId];

@@ -24,11 +24,11 @@
       <div class="fs-6">
         <div id="{{node.mgId}}-node" class="tree-node">
           @if (!tree.isExpanded(node)) {
-            <i matTreeNodeToggle (click)="toggleNode(tree, node)" class="bi bi-chevron-right me-2"
+            <i matTreeNodeToggle class="bi bi-chevron-right me-2"
             ></i>
           }
           @if (tree.isExpanded(node)) {
-            <i matTreeNodeToggle (click)="toggleNode(tree, node)" class="bi bi-chevron-down me-2"
+            <i matTreeNodeToggle class="bi bi-chevron-down me-2"
             ></i>
           }
           <span (click)="selectFilter($event, node)">{{ node.fullName.endsWith('(Modulgruppe)') ||
